@@ -8,7 +8,7 @@
 <figure><img loading="lazy" src="cameras/rangefinder.png" width="720" height="440" alt=""><figcaption><strong>Rangefinder</strong>Set the shutter speed and focus yourself, then wind on with the lever.<em>Complete</em></figcaption></figure>
 <figure><img loading="lazy" src="cameras/medium.png" width="720" height="440" alt=""><figcaption><strong>Medium format</strong>Look down into a mirrored finder and turn the crank. Shoot 6×6, 6×7 or 6×9, or load 35mm film and expose the sprocket holes.<em>Complete</em></figcaption></figure>
 <figure><img loading="lazy" src="cameras/instant.png" width="720" height="440" alt=""><figcaption><strong>Instant</strong>Each print slides out and appears while you keep shooting. Four packs to choose from.<em>Pocket colour is free</em></figcaption></figure></div></aside>
-<aside id="watch" class="watch"><div><h2>Which one are you?</h2><p>Meet all five cameras in 13 seconds. Turn the sound on.</p><p><a href="https://www.instagram.com/hushchromeapp/">More reels on Instagram ↗</a></p></div><video controls playsinline preload="none" poster="reels/which-one-are-you.jpg" width="230" height="409" aria-label="Short video showing the five Hushchrome cameras"><source src="reels/which-one-are-you.mp4" type="video/mp4"></video></aside>
+<aside id="watch" class="watch"><div><h2>Which one are you?</h2><p>Meet all five cameras in 13 seconds. Tap the speaker for sound.</p><p><a href="https://www.instagram.com/hushchromeapp/">More reels on Instagram ↗</a></p></div><video controls muted loop playsinline preload="none" poster="reels/which-one-are-you.jpg" width="230" height="409" aria-label="Short video showing the five Hushchrome cameras"><source src="reels/which-one-are-you.mp4" type="video/mp4"></video></aside>
 <aside id="roll"><small>02 &nbsp; / &nbsp; ROLL FILM</small><h2>From the first frame to the light table</h2><p>Choose from ten films. Develop the roll, pick your favourites and adjust grain and borders as you scan.</p>
 <nav class="families" aria-label="Roll film families"><a href="#family0">Colour negative</a><a href="#family1">Slide</a><a href="#family2">Black &amp; white</a></nav><h3 id="family0">Colour negative <small>04</small></h3><div class="shelf"><figure><img loading="lazy" src="rolls/hushgold-200.png" width="900" height="540" alt=""><figcaption><strong>Hushgold 200</strong>Golden highlights for sunny afternoons</figcaption></figure>
 <figure><img loading="lazy" src="rolls/hushchrome-everyday-400.png" width="900" height="540" alt=""><figcaption><strong>Hushchrome Everyday 400</strong>Punchy colour for everyday snapshots</figcaption></figure>
@@ -25,4 +25,18 @@
 <figure><img loading="lazy" src="pack2.png" width="900" height="540" alt=""><figcaption><strong>Square</strong>10 prints · Equal sides for balanced compositions</figcaption></figure>
 <figure><img loading="lazy" src="pack3.png" width="900" height="540" alt=""><figcaption><strong>Wide</strong>10 prints · Extra room for groups and landscapes</figcaption></figure>
 </div></aside><aside id="price"><small>04 &nbsp; / &nbsp; FREE AND COMPLETE</small><h2>Start free</h2><div class="plans"><div><h3>Free</h3><ul><li>Compact camera with unlimited 12-frame rolls</li><li>Everyday 400 and Hushpan Classic 400</li><li>Pocket instant prints in colour, with a small Hushchrome mark</li><li>Borders and full-resolution scans</li></ul></div><div><h3>Hushchrome Complete</h3><ul><li>All five cameras and all ten roll films</li><li>Longer rolls and mystery film</li><li>All four instant packs in colour and black &amp; white, with no mark</li><li>Grain, halation, dust, scratches and light leaks</li></ul></div></div><p>Complete is one purchase, with no subscription.</p><a class="cta" href="https://www.instagram.com/hushchromeapp/">Follow for launch ↗</a></aside>
-<p>Requires iOS 17 and an iPhone with a rear camera that supports RAW. Photos develop on your device.</p></main><footer><a href="#cameras">Back to cameras ↑</a><a href="https://www.instagram.com/hushchromeapp/">@hushchromeapp ↗</a><p class="legal">Apple, the Apple logo, App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.</p></footer></body></html>
+<p>Requires iOS 17 and an iPhone with a rear camera that supports RAW. Photos develop on your device.</p></main><footer><a href="#cameras">Back to cameras ↑</a><a href="https://www.instagram.com/hushchromeapp/">@hushchromeapp ↗</a><p class="legal">Apple, the Apple logo, App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.</p></footer><script>
+// Play the reel while it is on screen. Leave it alone once someone pauses it,
+// or if they have asked their device for less motion.
+(function(){
+  var v=document.querySelector('.watch video'),ours=false,stopped=false,seen=false;
+  if(!v||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  v.addEventListener('pause',function(){if(!ours&&seen)stopped=true;ours=false});
+  v.addEventListener('play',function(){stopped=false});
+  new IntersectionObserver(function(e){
+    seen=e[e.length-1].isIntersecting;
+    if(seen){if(!stopped&&v.paused){var p=v.play();if(p)p.catch(function(){})}}
+    else if(!v.paused){ours=true;v.pause()}
+  },{threshold:0.5}).observe(v);
+})();
+</script></body></html>
